@@ -1,33 +1,22 @@
-//Exemplo de busca binaria com os valores do vetor ja ordenado - apenas mostrar a posicao do valor alvo
+//encontrando um numero
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
-int main() 
+int main(void)
 {
-   int vetor[] = {1, 2, 3, 4, 5};
-   int alvo = 4;
-   int e = 0;
-   int d = (sizeof(vetor) / sizeof(vetor[0])) - 1;
+    int vetor[10];
+    int tam = sizeof(vetor) / sizeof(vetor[0]);
 
-   while (e <= d)
-   {
-    int m = (e + d) / 2;
+    srand(time(NULL));
 
-    if (vetor[m] > alvo)
+    printf("Valores gerados aleatoriamente\n");
+    for (int i = 0; i < tam; i++)
     {
-        d = m - 1;
+        vetor[i] = rand() % 10 + 1;
+        printf("[%d] ", vetor[i]);
     }
-    else if (vetor[m] < alvo)
-    {
-        e = m + 1;
-    }
-    else
-    {
-        printf("Posicao %d\n", m);
-        return 1;
-    }
-   }
 
-   return 0;
+    return 0;
 }

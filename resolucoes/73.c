@@ -1,69 +1,37 @@
-//encontrando um numero
+//Modifique a função criada no Exercício 5.19 para formar um quadrado de qualquer
+//caracter que esteja contido como parâmetro fillCharacter.
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include <time.h>
+#include <math.h>
+
+int calculo_inteiro(int a, int b)
+{
+    return a / b;
+}
+
+int calculo_resto(int a, int b)
+{
+    return a % b;
+}
+
+void imprimir_espacos(int a)
+{
+    int resto, valor_separado;
+
+    while (a > 0)
+    {
+        resto = a % 10;
+        printf("%d ", resto);
+    }
+}
+
 
 int main(void)
 {
-    int vetor[10];
-    int tam = sizeof(vetor) / sizeof(vetor[0]);
-    int d = tam - 1, e, encontrado = -1;
-    int alvo;
+    int num1 = 4, num2 = 2;
 
-    srand(time(NULL));
-
-    printf("Valores gerados aleatoriamente:\n");
-    for (int i = 0; i < tam; i++)
-    {
-        vetor[i] = rand() % 100 + 1;
-        printf("[%d] ", vetor[i]);
-    }
-
-    //Ordenando os valores em ordem crescente
-    for (int i = 0; i < tam - 1; i++)
-    {
-        for (int j = i + 1; j < tam; j++)
-        {
-            if (vetor[i] > vetor[j])
-            {
-                int aux = vetor[i];
-                vetor[i] = vetor[j];
-                vetor[j] = aux;
-            }
-        }
-    }
-
-    printf("\nValores ordenados em ordem crescente:\n");
-    for (int i = 0; i < tam; i++)
-    {
-        printf("[%d] ", vetor[i]);
-    }
-
-    printf("\nEscolha um valor para a busca binaria: ");
-    fflush(stdout);
-    scanf("%d", &alvo);
-
-    printf("\n");
-    printf("busca binaria:");
-    while (e <= d) {
-        int m = e + (d - e) / 2;
-
-        if (vetor[m] == alvo) {
-            encontrado = m;
-            break;
-        } else if (vetor[m] < alvo) {
-            e = m + 1;
-        } else {
-            d = m - 1;
-        }
-    }
-
-    if (encontrado != -1) {
-        printf("\nValor %d encontrado na posicao: %d\n", alvo, encontrado);
-    } else {
-        printf("\nValor %d nao encontrado no vetor.\n", alvo);
-    }
+    printf("Calculo inteiro = %d.\n", calculo_inteiro(num1, num2));
+    printf("Calculo resto = %d.\n", calculo_resto(num1, num2));
 
     return 0;
 }
